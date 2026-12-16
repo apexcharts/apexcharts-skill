@@ -9,14 +9,16 @@ description: >
   correct data formats, lifecycle, formatters, tree-shaking, SSR, and the feature
   platform (plugins, canvas renderer, custom series, small multiples, undo/redo,
   shareable views, themes, crossfilter, annotation authoring, storyboard, streaming,
-  drilldown, highlight filter, radialBar targets, Ignite UI theming). Knows which chart types and features ship in the
+  drilldown, highlight filter, radialBar targets, Ignite UI theming), and the apex-analyst
+  in-chart analysis toolbar plugin. Knows which chart types and features ship in the
   default v8 bundle and which need an explicit import or the full bundle. In React /
   Vue / Angular projects, prefer the framework wrapper packages
   (`react-apexcharts`, `vue3-apexcharts`, `ng-apexcharts`) over the core API.
 metadata:
   author: ApexCharts
-  version: "4.2.0"
+  version: "4.3.0"
   library_version: "8.8.1"
+  companions: "apex-analyst@0.7.0"
   category: data-visualization
   tags: [charts, visualization, javascript, typescript, svg, apexcharts]
   docs: https://apexcharts.com/docs/
@@ -810,6 +812,7 @@ Every feature below is off by default in config terms. The **Tier** column is ab
 | Feature | Tier | Import | One-liner |
 |---|---|---|---|
 | **Weave** (plugins) | 1 | `apexcharts/features/weave` | Publish reusable chart plugins against a stable `ApexCharts.registerPlugin({ name, setup })` API; activate per chart with `plugins: [{ name }]`. Contract is at **v7** (v8.1): `info`/`categories`/`markDerived` (v2), `reserve` (v3), `pointer` (v4), `claim`/`drawn`/`declare`/`can` (v6), `highlight()` (v7), and the capabilities `observations` and `scale-orientation` (8.0.1) and `radial-scales` (8.5). Declare the **lowest** `apiVersion` you can run on and feature-detect the rest: a host older than the version you declare skips your plugin outright. |
+| **apex-analyst** (analysis toolbar) | separate package | `apex-analyst` | *(0.7.0, needs apexcharts 7.2.0+)* A Weave plugin that puts 19 viewer-driven analysis tools above a chart (summary, KPIs, data table, trend, moving average, limits with run rules, anomalies, forecast, focus, cross-chart selection, walkthrough). `install(ApexCharts)` once, then `plugins: [{ name: 'analyst', options: { tools } }]` per chart, or `installOnEveryChart(ApexCharts)` before any chart is created. Summary, Data and Trend on every plan; the rest need a premium or OEM plan and are absent without one. Unknown tool ids are dropped silently. See `references/analyst.md`. |
 | **Marks** (custom series) | 1 | `apexcharts/features/marks` | `ApexCharts.registerSeriesType(name, { renderItem })` for first-class custom marks (lollipop, bullet). Baseline is `scales.y(0)`, **not** `api.zeroY`. |
 | **Facet** (themes/tokens) | 1 | `apexcharts/features/facet` | `theme: { follow: 'os', name }`, `--apx-*` CSS custom props, `ApexCharts.registerTheme`. |
 | **Ignite UI theming** | add-on | `apexcharts/features/ignite-ui` | *(from 8.8.0, no extra licence key, not a premium feature)* Charts follow an Ignite UI theme on the page: series colours, text, grid, tooltips, menus, font, and light or dark from `--ig-theme-variant` when `theme.mode` is unset. In no bundle, `full` included; script tag `dist/features/ignite-ui.js` after `apexcharts.js`. Ranks below everything you set; `theme: { designSystem: false }` turns it off per chart. |
@@ -845,6 +848,7 @@ For detailed chart-family-specific options, data format variants, and full worki
 | Heatmap (incl. cell shapes), Treemap, Icicle | `references/grid-charts.md` |
 | Radar | `references/radar-charts.md` |
 | Feature platform (small multiples, plugins, canvas, undo/redo, themes, `--apx-*` tokens, Ignite UI theming, crossfilter, storyboard, ...) | `references/feature-platform.md` |
+| In-chart analysis toolbar (`apex-analyst` plugin): install, tool ids, licensing, TypeScript | `references/analyst.md` |
 | Bundle tiers, Tree-shaking, Bundle optimization | `references/tree-shaking.md` |
 | Server-side rendering, Hydration | `references/ssr.md` |
 | React, Vue, Angular integration | `references/framework-wrappers.md` |

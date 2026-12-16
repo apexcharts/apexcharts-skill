@@ -197,6 +197,8 @@ apexcharts/features/ignite-ui       # follow an Ignite UI theme (--ig-* tokens) 
 Script tags: a default-bundle page adds `dist/<type>.js` for a Tier 2 chart type and `dist/features/<name>.js` for a Tier 2 feature (raincloud: `dist/violin.js`, then `dist/features/raincloud.js`). Add-on tags may load before or after the ApexCharts script. `dist/apexcharts.full.min.js` already contains them all. Exception: `dist/features/ignite-ui.js` (from 8.8.0) is in no bundle, the full one included, so a full-bundle page adds its tag too (after `apexcharts.js` is the recommended order).
 Lean core channel (v7.0): `dist/apexcharts.core.js` plus per-type files such as `dist/line.js` and feature files such as `dist/features/legend.js`, for a page that needs less than the default bundle.
 
+Analysis toolbar: the separate package `apex-analyst` (0.7.0, needs apexcharts 7.2.0+) is a Weave plugin. `npm install apex-analyst`, call `install(ApexCharts)` once before creating charts, then add `plugins: [{ name: 'analyst', options: { tools: ['summary', 'trend'] } }]` per chart (the name is `'analyst'`), or call `installOnEveryChart(ApexCharts)` before the first chart. A chart's own `plugins` array replaces that global default, so list `analyst` in it too. Unknown tool ids are dropped silently. Summary, Data and Trend work on every plan; the other 16 tools need a premium or OEM key registered with `ApexCharts.setLicense()` and are absent without one. From 0.7.0, TypeScript needs no cast: `install(ApexCharts)`. Script tag: `https://cdn.jsdelivr.net/npm/apex-analyst@0.7.0/apex-analyst.min.js` after apexcharts, global `ApexAnalyst`.
+
 ---
 
 ## Formatter Signatures

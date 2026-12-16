@@ -29,6 +29,7 @@ This skill targets **ApexCharts v8** (v5, v6 and v7 configs keep working, apart 
 - **Common pitfalls** with wrong/correct code examples
 - **Feature platform**: small multiples (Trellis), plugins (Weave), canvas renderer (Strata), custom series (Marks), undo/redo (Rewind), shareable views (Perspectives), themes (Facet), easing (Cadence), crossfilter (Link), annotation authoring (Ink), measure ruler, context menu, storyboard, streaming, drilldown, part-of-whole highlight (Highlight filter), radialBar and gauge targets (8.5), raw-sample statistics (Stats), unit-chart shape kit (`apexcharts/unit-shapes`), pictogram glyphs (`apexcharts/pictograms`), and the Ignite UI theming add-on (`apexcharts/features/ignite-ui`, 8.8.0)
 - **Bundle contents** (which chart types and features the default v8 bundle carries, which are opt-in imports, and the `apexcharts/full` bundle), tree-shaking, and the lean-core script-tag channel
+- **apex-analyst** (0.7.0), the in-chart analysis toolbar plugin: install, the 19 tool ids, which apexcharts version each feature needs, licensing, and TypeScript setup
 - **SSR** (server-side rendering) and hydration
 - **Framework integration**: React, Vue 3, Angular
 
@@ -89,6 +90,7 @@ const barCharts = await readFile(referencePath('bar-charts.md'), 'utf8');
 │   ├── grid-charts.md          # heatmap, treemap, icicle
 │   ├── radar-charts.md         # radar
 │   ├── feature-platform.md     # feature platform + bundle tiers (trellis, plugins, canvas, undo/redo, ...)
+│   ├── analyst.md              # apex-analyst analysis toolbar plugin
 │   ├── tree-shaking.md         # bundle tiers and optimization
 │   ├── ssr.md                  # server-side rendering
 │   └── framework-wrappers.md   # React, Vue, Angular

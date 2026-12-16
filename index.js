@@ -17,6 +17,7 @@ export const referencesDir = join(packageRoot, 'references');
  * `referencesDir`. Useful for iterating without scanning the filesystem.
  */
 export const referenceFiles = [
+  'analyst.md',
   'bar-charts.md',
   'cartesian-charts.md',
   'circular-charts.md',
